@@ -660,7 +660,7 @@ void polygon::drawing::project(frame_context& frame_ctx, const vector_3& transfo
 void polygon::drawing::make_color(unit u)
 {
 	u = std::min(u, UNIT);
-	unit factor = u / UNIT;
+	unit factor = u / UNIT / 2 + 0.5f;
 
 	_draw_color.c = _base_color.c;
 
