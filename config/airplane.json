@@ -1,0 +1,161 @@
+{
+	"encoding": "UTF-8",
+
+	"version": [ 0, 0, 5 ],
+
+	"library":
+	{
+		"polygons": [
+			{
+				"name": "nose_1L",
+				"color_idx": 3,
+				"force": false,
+				"vectors": [
+					[ 0, 40, -90 ],
+					[ 0, 27, -190 ],
+					[ -24, 24, -190 ],
+					[ -24, 37, -90 ]
+				]
+			},
+			{
+				"name": "nose_2L",
+				"color_idx": 3,
+				"force": false,
+				"vectors": [
+					[ -40, 33, -90 ],
+					[ -24, 37, -90 ],
+					[ -24, 24, -190 ],
+					[ -40, 20, -190 ]
+				]
+			},
+			{
+				"name": "nose_3L",
+				"color_idx": 3,
+				"force": false,
+				"vectors": [
+					[ -40, 33, -90 ],
+					[ -40, 20, -190 ],
+					[ -54, 20, -90 ]
+				]
+			},
+			{
+				"name": "nose_4L",
+				"color_idx": 3,
+				"force": false,
+				"vectors": [
+					[ -54, 20, -90 ],
+					[ -40, 20, -190 ],
+					[ -40, -30, -190 ],
+					[ -54, -30, -90 ]
+				]
+			},
+			{
+				"name": "nose_1R",
+				"color_idx": 3,
+				"force": false,
+				"vectors": [
+					[ 0, 40, -90 ],
+					[ 24, 37, -90 ],
+					[ 24, 24, -190 ],
+					[ 0, 27, -190 ]
+				]
+			},
+			{
+				"name": "nose_2R",
+				"color_idx": 3,
+				"force": false,
+				"vectors": [
+					[ 24, 37, -90 ],
+					[ 40, 33, -90 ],
+					[ 40, 20, -190 ],
+					[ 24, 24, -190 ]
+				]
+			},
+			{
+				"name": "nose_3R",
+				"color_idx": 3,
+				"force": false,
+				"vectors": [
+					[ 40, 33, -90 ],
+					[ 54, 20, -90 ],
+					[ 40, 20, -190 ]
+				]
+			},
+			{
+				"name": "nose_4R",
+				"color_idx": 3,
+				"force": false,
+				"vectors": [
+					[ 54, 20, -90 ],
+					[ 54, -30, -90 ],
+					[ 40, -30, -190 ],
+					[ 40, 20, -190 ]
+				]
+			}
+		],
+		"meshes": [
+			{
+				"name": "nose_L",
+				"polygons": [ "nose_1L", "nose_2L", "nose_3L", "nose_4L" ]
+			},
+			{
+				"name": "nose_R",
+				"polygons": [ "nose_1R", "nose_2R", "nose_3R", "nose_4R" ]
+			}
+
+
+		],
+		"elements": [
+			{
+				"name": "fuselage",
+				"meshes": [ "nose_L", "nose_R" ]
+			}
+		]
+	},
+	"scenes": [
+		{
+			"name": "cessna_172",
+			"elements": [
+				{
+					"name": "world",
+					"parent": null,
+					"active": true
+				},
+				{
+					"name": "gimbal",
+					"parent": "world",
+					"active": true,
+					"origin": [ 0, 0, 0, 0, 0, 0, 1 ],
+					"motion": [ 0, 1, 0, 0, 0, 0, 1 ]
+				},
+				{
+					"name": "fuselage",
+					"parent": "gimbal",
+					"active": true,
+					"ref": "fuselage",
+					"origin": [ 0, 0, 0, 0, 0, 0, 1 ],
+					"motion": [ 0, 0, 0, 0, 0, 0, 1 ]
+				}
+			],
+			"environment": {
+				"resolution": [ 1920, 1080 ],
+				"light_position": [ 200, 200.0, 200.0 ],
+				"light_direction": [ -1.0, -1.0, 0.0 ]
+			},
+			"runtime": {
+				"loops": -1,
+				"loop_delay": 20,
+				"keyboard": {
+					"pause": "Space",
+					"step": "Right",
+					"faster": "Up",
+					"slower": "Down",
+					"reset": "Left",
+					"capture": "Keypad 0",
+					"record": "Return",
+					"frames": 10
+				}
+			}
+		}
+	]
+}
