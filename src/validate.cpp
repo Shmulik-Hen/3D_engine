@@ -224,6 +224,7 @@ static void validate_lib_elem_values(const parse_lib_elem_def& elem,
 			add_error(name + SPC + ERR_INV + PFX +
 				  QT + elem_name + QT, errs);
 			// clang-format on
+			return;
 		}
 
 		const auto& elem_mesh =
@@ -245,10 +246,22 @@ static void validate_lib_elem_values(const parse_lib_elem_def& elem,
 			add_error(name + SPC + ERR_INV + PFX +
 				  QT + elem_name + QT, errs);
 			// clang-format on
+			return;
 		}
 
 		const auto& meshes =
 			std::get<parse_lib_elem_def_type_multi>(elem).meshes;
+
+		if (meshes.size() < MIN_MESHES) {
+			// clang-format off
+			std::string err = name + PFX + ERR_REQ + SPC +
+					  ERR_ATLST + SPC +
+					  std::to_string(MIN_MESHES) +
+					  SPC + JSON_STR_MESH;
+			// clang-format on
+			add_error(err, errs);
+			return;
+		}
 
 		for (const auto& elem_mesh : meshes) {
 			DBG(mesh + PFX + QT + elem_mesh + QT);
